@@ -1,4 +1,4 @@
-# 🐝 Bee Lang (v1.0.0)
+# 🐝 Bee Lang (v0.0.1)
 
 An Esoteric Programming Language that buzzes straight into Windows executable binaries! `Bee Lang` is a fast, lightweight, and fun **Source-to-Source Compiler (Transpiler)** written entirely in pure C. It translates bee-themed buzzing syntax into standard C code and automatically compiles it into a standalone `.exe` using GCC.
 
