@@ -1,0 +1,32 @@
+-main işte
+buzzz : main
+buuzz : return 0;
+buzz : printf
+;{} bunlar için bulamadım ama zb olabilir bz aç zb kapa
+
+- veri tipleri
+bazz : int
+bazzz : float
+bbazz : char*
+bozz : boole
+baaz : =
+
+-if-else blokları
+bzz : if 
+bzzz : else if
+zbbb : else // :D
+
+-döngüler
+vozz : while
+voz : for
+zov : break
+
+;fonksiyonlar
+createWorker : Fonksiyon Tanımlama
+bur: retunr
+buzz : printf
+bezz : scanf
+
+-Yorum satırı
+ // : bu klasil yorum satırı
+/**/ : multi line evet C den çaldım:
