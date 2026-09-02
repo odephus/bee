@@ -29,12 +29,12 @@ Token get_next_token(FILE *file) {
     char ch;
 
     while ((ch = fgetc(file)) != EOF) {
-
         if (ch == ' ' || ch == '\t' || ch == '\n' || ch == '\r') {
             if (index > 0) break;
             continue;
         }
 
+        // 2. Arı İğnesi (Semicolon) Yakalama
         if (ch == ';') {
             if (index == 0) {
                 token.type = TOKEN_SEMICOLON;
@@ -47,17 +47,25 @@ Token get_next_token(FILE *file) {
             }
         }
 
+        /* ==========================================================
+           CRITICAL ZONE: STRING METİN YAKALAMA (BOŞLUK KRİZİ ÇÖZÜMÜ)
+           Aga burası en kritik yer! Eğer çift tırnak görürsek, fonksiyon 
+           aşağıdaki diğer kodlara hiç bulaşmadan, kapanış tırnağına kadar 
+           olan tüm boşluklu metni tek parça halinde okur, TOKEN_TEXT olarak 
+           paketler ve ANINDA return eder. Böylece spagetti parantezlerden kurtuluruz.
+           ========================================================== */
         if (ch == '"') {
             if (index > 0) {
                 ungetc(ch, file);
                 break;
             }
+            
             while ((ch = fgetc(file)) != '"' && ch != EOF) {
                 token.value[index++] = ch;
             }
             token.value[index] = '\0';
             token.type = TOKEN_TEXT;
-            return token;
+            return token; // AGA DİREKT KAÇTIK! Aşağıdaki kodlar bu token'ı bozamaz artık.
         }
 
         token.value[index++] = ch;
